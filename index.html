@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>True Color - Ultimate Color Challenge</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Background Elements -->
+      <div class="bg-gradient"></div>
+      <div class="particles" id="particles"></div>
+
+      <!-- START SCREEN -->
+      <div id="start-screen" class="screen active">
+        <!-- Top Bar inside Start Screen to avoid Game HUD overlap -->
+        <div class="top-bar">
+          <button id="sound-toggle" class="icon-btn" aria-label="Toggle Sound">
+            <i class="bx bxs-volume-full"></i>
+          </button>
+        </div>
+
+        <div class="logo-container">
+          <!-- Animated Logo SVG (Multicolor Gradient Donut) -->
+
+          <svg class="game-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="120" height="120">
+                  <g>
+                    <!-- Rotation Animation for the whole wheel -->
+                    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite" />
+                    
+                    <path d="M 100.00 10.00 A 90 90 0 0 1 134.44 16.85 L 126.79 35.33 A 70 70 0 0 0 100.00 30.00 Z" fill="#E73F70" />
+                    <path d="M 134.44 16.85 A 90 90 0 0 1 163.64 36.36 L 149.50 50.50 A 70 70 0 0 0 126.79 35.33 Z" fill="#E25DB9" />
+                    <path d="M 163.64 36.36 A 90 90 0 0 1 183.15 65.56 L 164.67 73.21 A 70 70 0 0 0 149.50 50.50 Z" fill="#C760D6" />
+                    <path d="M 183.15 65.56 A 90 90 0 0 1 190.00 100.00 L 170.00 100.00 A 70 70 0 0 0 164.67 73.21 Z" fill="#9D5FCE" />
+                    <path d="M 190.00 100.00 A 90 90 0 0 1 183.15 134.44 L 164.67 126.79 A 70 70 0 0 0 170.00 100.00 Z" fill="#7A5CD1" />
+                    <path d="M 183.15 134.44 A 90 90 0 0 1 163.64 163.64 L 149.50 149.50 A 70 70 0 0 0 164.67 126.79 Z" fill="#5379D2" />
+                    <path d="M 163.64 163.64 A 90 90 0 0 1 134.44 183.15 L 126.79 164.67 A 70 70 0 0 0 149.50 149.50 Z" fill="#3A96E5" />
+                    <path d="M 134.44 183.15 A 90 90 0 0 1 100.00 190.00 L 100.00 170.00 A 70 70 0 0 0 126.79 164.67 Z" fill="#28BBEF" />
+                    <path d="M 100.00 190.00 A 90 90 0 0 1 65.56 183.15 L 73.21 164.67 A 70 70 0 0 0 100.00 170.00 Z" fill="#1FCDC2" />
+                    <path d="M 65.56 183.15 A 90 90 0 0 1 36.36 163.64 L 50.50 149.50 A 70 70 0 0 0 73.21 164.67 Z" fill="#20C28A" />
+                    <path d="M 36.36 163.64 A 90 90 0 0 1 16.85 134.44 L 35.33 126.79 A 70 70 0 0 0 50.50 149.50 Z" fill="#48C359" />
+                    <path d="M 16.85 134.44 A 90 90 0 0 1 10.00 100.00 L 30.00 100.00 A 70 70 0 0 0 35.33 126.79 Z" fill="#85C936" />
+                    <path d="M 10.00 100.00 A 90 90 0 0 1 16.85 65.56 L 35.33 73.21 A 70 70 0 0 0 30.00 100.00 Z" fill="#CEDD2D" />
+                    <path d="M 16.85 65.56 A 90 90 0 0 1 36.36 36.36 L 50.50 50.50 A 70 70 0 0 0 35.33 73.21 Z" fill="#FBD529" />
+                    <path d="M 36.36 36.36 A 90 90 0 0 1 65.56 16.85 L 73.21 35.33 A 70 70 0 0 0 50.50 50.50 Z" fill="#FCA228" />
+                    <path d="M 65.56 16.85 A 90 90 0 0 1 100.00 10.00 L 100.00 30.00 A 70 70 0 0 0 73.21 35.33 Z" fill="#F66632" />
+                  </g>
+                </svg>
+
+          <h1 class="game-title">TRUE <span class="highlight">COLOR</span></h1>
+          <p class="subtitle">Ultimate Color Challenge</p>
+
+          <div class="high-score-display">
+            <div class="hs-icon-box">
+              <i class="bx bxs-trophy"></i>
+            </div>
+            <div class="hs-text-group">
+              <span class="hs-label">ALL-TIME BEST</span>
+              <span id="home-high-score" class="hs-value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-selection">
+          <button class="mode-btn" data-mode="classic">
+            <div class="icon-wrapper">
+              <i class="bx bxs-palette"></i>
+            </div>
+            <div class="text">
+              <span class="title">Classic</span>
+              <span class="desc">Match the Color</span>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="rush">
+            <div class="icon-wrapper">
+              <i class="bx bxs-timer"></i>
+            </div>
+            <div class="text">
+              <span class="title">Speed Rush</span>
+              <span class="desc">Don't Miss!</span>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="grid">
+            <div class="icon-wrapper">
+              <i class="bx bxs-grid-alt"></i>
+            </div>
+            <div class="text">
+              <span class="title">Grid Tap</span>
+              <span class="desc">Find the Match</span>
+            </div>
+          </button>
+          <button class="mode-btn" data-mode="reverse">
+            <div class="icon-wrapper">
+              <i class="bx bx-transfer-alt"></i>
+            </div>
+            <div class="text">
+              <span class="title">Reverse</span>
+              <span class="desc">Match the Word</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- GAME SCREEN -->
+      <div id="game-screen" class="screen">
+        <div class="hud">
+          <div class="hud-left">
+            <button
+              id="back-home-btn"
+              class="icon-btn small"
+              aria-label="Back to Home"
+            >
+              <i class="bx bxs-home"></i>
+            </button>
+            <!-- In-game Sound Toggle -->
+            <button
+              id="game-sound-toggle"
+              class="icon-btn small"
+              aria-label="Toggle Sound"
+            >
+              <i class="bx bxs-volume-full"></i>
+            </button>
+          </div>
+
+          <div class="timer-container">
+            <div class="timer-bar">
+              <div id="timer-fill"></div>
+            </div>
+          </div>
+
+          <div class="score-container">
+            <span class="label">SCORE</span>
+            <span id="score-display">0</span>
+          </div>
+        </div>
+
+        <div class="game-content">
+          <!-- Word Display (Modes 1, 2, 4) -->
+          <div id="word-display-area" class="display-area">
+            <h2 id="main-word">BLUE</h2>
+          </div>
+
+          <!-- Grid Display (Mode 3) -->
+          <div id="grid-display-area" class="display-area hidden">
+            <div class="grid-3x3" id="color-grid">
+              <!-- Grid items generated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls (Modes 1, 2, 4) -->
+        <div id="button-controls" class="controls-area">
+          <div class="button-grid">
+            <button class="color-btn" data-color="red"></button>
+            <button class="color-btn" data-color="blue"></button>
+            <button class="color-btn" data-color="green"></button>
+            <button class="color-btn" data-color="yellow"></button>
+          </div>
+        </div>
+
+        <div class="feedback-overlay" id="feedback-overlay"></div>
+      </div>
+
+      <!-- GAME OVER SCREEN -->
+      <div id="game-over-screen" class="screen">
+        <h2 class="game-over-title">GAME OVER</h2>
+
+        <div class="result-card">
+          <div class="score-group">
+            <span class="label">FINAL SCORE</span>
+            <span class="value" id="final-score">0</span>
+          </div>
+          <div class="score-group small">
+            <span class="label">BEST SCORE</span>
+            <span class="value" id="best-score">0</span>
+          </div>
+          <div class="new-record hidden" id="new-record-badge">
+            NEW RECORD! 🏆
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="play-again-btn" class="primary-btn">
+            <i class="bx bx-revision" style="margin-right: 10px"></i>
+            PLAY AGAIN
+          </button>
+          <button id="home-btn" class="secondary-btn">
+            <i class="bx bxs-home" style="margin-right: 8px"></i>
+            HOME
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <script src="script.js"></script>
+  </body>
+</html>
